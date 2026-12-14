@@ -81,7 +81,7 @@ main() {
 
     local temp_dir
     temp_dir="$(mktemp -d)"
-    trap 'rm -rf "$temp_dir"' EXIT
+    trap "rm -rf '${temp_dir}'" EXIT
     releases_file="${temp_dir}/releases.json"
 
     echo "Checking the latest stable PingTunnel release..."
@@ -101,7 +101,8 @@ main() {
 
     local ping_password
     while true; do
-        read -r -s -p "Enter PingTunnel password (minimum 8 characters): " ping_password
+        [[ -r /dev/tty ]] || fail "An interactive terminal is required to enter the password."
+        read -r -s -p "Enter PingTunnel password (minimum 8 characters): " ping_password </dev/tty
         echo
         if (( ${#ping_password} >= 8 )); then
             break
